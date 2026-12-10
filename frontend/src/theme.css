@@ -1,0 +1,40 @@
+/* Thème « pro » : surcharge légère de styles.css (chargé après). Pour revenir à l'ancien look, supprimez l'import dans main.tsx. */
+:root {
+  --bg: #f3f6f4; --card: #fff; --line: #e3e9e5; --muted: #5d6b64;
+  --radius: 14px; --shadow: 0 1px 2px rgba(15,61,46,.06), 0 4px 14px rgba(15,61,46,.06);
+}
+body { font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); -webkit-font-smoothing: antialiased; }
+body::before, body::after { display: none; }
+
+/* typographie */
+.h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
+.note, .tile small { color: var(--muted); }
+.big { font-weight: 700; }
+
+/* cartes : fond blanc uni, bordure fine, ombre discrète */
+.glass { background: var(--card); backdrop-filter: none; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* boutons et champs */
+.btn { background: var(--forest); border-radius: 12px; box-shadow: none; padding: 14px; font-weight: 600; transition: background .15s, transform .1s; }
+.btn:hover { background: #14513d; }
+.btn.ghost { background: #fff; border: 1px solid var(--line); color: var(--forest); }
+input, select { background: #fff; border: 1px solid #cfd8d3; border-radius: 10px; padding: 12px; }
+input:focus, select:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(47,143,78,.2); }
+.chip { backdrop-filter: none; background: rgba(15,61,46,.85); font-weight: 500; }
+
+/* accueil */
+.scene-wrap { height: 260px; border-radius: 0 0 20px 20px; }
+.verdict { border-radius: var(--radius); box-shadow: var(--shadow); }
+.v-ico { animation: none; font-size: 2rem; }
+.logo { font-size: 2.4rem; }
+
+/* barre de navigation : pleine largeur, fond blanc, icônes SVG */
+.dock { left: 0; right: 0; bottom: 0; max-width: none; margin: 0; border-radius: 0; background: #fff; backdrop-filter: none;
+  border-top: 1px solid var(--line); box-shadow: 0 -2px 12px rgba(15,61,46,.06);
+  padding: 6px max(8px, calc((100vw - 560px) / 2)) calc(env(safe-area-inset-bottom) + 6px); }
+.dock a { color: #7a8981; font-weight: 500; border-radius: 10px; }
+.dock a span { display: flex; font-size: 0; }
+.dock a.active { color: var(--forest); background: none; font-weight: 600; }
+.dock a.active span { transform: none; }
+.dock .fab, .dock .fab.active { width: 54px; height: 54px; margin-top: -22px; background: var(--leaf); color: #fff; animation: none; box-shadow: 0 6px 16px rgba(47,143,78,.35); }
+.page { padding-bottom: 96px; }
